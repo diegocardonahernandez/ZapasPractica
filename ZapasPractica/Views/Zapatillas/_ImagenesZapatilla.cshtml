@@ -1,0 +1,35 @@
+﻿@model ImagenZapatilla
+
+    <script>
+             $(document).ready(function () {
+            var id = @Model.IdProducto;
+
+            $(".verImagen").click(function () {
+                var posicion = $(this).val();
+
+                $("#containerImages")
+                .load("/Zapatillas/_ImagenesZapatilla?id=" + id + "&posicion=" + posicion);
+            });
+        });
+    </script>
+
+
+    <ul class="list-group-horizontal">
+        <li class="list-group-item">
+            <button class="verImagen btn btn-outline-primary" value="1">Primero</button>
+        </li>
+        <li class="list-group-item">
+            <button class="verImagen btn btn-outline-primary" value="@ViewData["ANTERIOR"]">Anterior</button>
+        </li>
+        <li class="list-group-item">
+            <button class="verImagen btn btn-outline-primary" value="@ViewData["SIGUIENTE"]">Siguiente</button>
+        </li>
+        <li class="list-group-item">
+            <button class="verImagen btn btn-outline-primary" value="@ViewData["ULTIMO"]">Último</button>
+        </li>
+    </ul>
+
+@if (Model != null)
+{
+        <img id="imagen" src="@Model.Imagen" width="40%" height="40%" />
+}
